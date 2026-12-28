@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Кампании</h1>
+<a href="{{ url_for('new_campaign') }}"><button>Создать новую кампанию</button></a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Тема письма</th>
+            <th>Статус</th>
+            <th>Дата создания</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for campaign in campaigns %}
+        <tr>
+            <td>{{ campaign.id }}</td>
+            <td>{{ campaign.name }}</td>
+            <td>{{ campaign.subject }}</td>
+            <td>{{ campaign.status }}</td>
+            <td>{{ campaign.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                {% if campaign.status == 'draft' %}
+                <form action="{{ url_for('send_campaign', id=campaign.id) }}" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Отправить письма всем пользователям?')">Отправить</button>
+                </form>
+                {% endif %}
+                <a href="{{ url_for('campaign_stats', id=campaign.id) }}"><button>Статистика</button></a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Нет кампаний. Создайте первую!</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

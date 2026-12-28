@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Новая кампания</h1>
+<form method="post">
+    <div>
+        <label for="name">Название кампании:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+        <label for="subject">Тема письма:</label>
+        <input type="text" id="subject" name="subject" required>
+    </div>
+    <div>
+        <label for="template_html">HTML шаблон письма (используйте {{'{{link}}'}} для вставки ссылки):</label><br>
+        <textarea id="template_html" name="template_html" rows="10" required></textarea>
+    </div>
+    <div>
+        <input type="submit" value="Создать кампанию">
+    </div>
+</form>
+{% endblock %}

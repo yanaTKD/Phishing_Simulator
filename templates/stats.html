@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Статистика кампании "{{ campaign.name }}"</h1>
+
+<p><strong>Всего отправлено:</strong> {{ total_sent }}</p>
+<p><strong>Уникальных переходов:</strong> {{ unique_clicks }}</p>
+<p><strong>Всего кликов (с учётом повторных):</strong> {{ total_clicks }}</p>
+
+<h2>Детальная информация</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Перешёл?</th>
+            <th>Количество кликов</th>
+            <th>Первый клик</th>
+            <th>IP адрес</th>
+            <th>User-Agent</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in stats %}
+        <tr>
+            <td>{{ item.user }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ 'Да' if item.clicked else 'Нет' }}</td>
+            <td>{{ item.click_count }}</td>
+            <td>{{ item.first_click.strftime('%Y-%m-%d %H:%M:%S') if item.first_click else '-' }}</td>
+            <td>{{ item.ip if item.ip else '-' }}</td>
+            <td style="max-width: 300px; overflow: auto;">{{ item.user_agent if item.user_agent else '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('index') }}">← Назад к списку кампаний</a>
+{% endblock %}

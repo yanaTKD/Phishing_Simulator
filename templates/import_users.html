@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Импорт пользователей</h1>
+<p>Загрузите CSV-файл с колонками: <strong>имя, email, отдел</strong> (отдел необязателен). Первая строка должна содержать данные, заголовок не требуется.</p>
+<form method="post" enctype="multipart/form-data">
+    <div>
+        <input type="file" name="file" accept=".csv" required>
+    </div>
+    <div>
+        <input type="submit" value="Импортировать">
+    </div>
+</form>
+{% endblock %}
